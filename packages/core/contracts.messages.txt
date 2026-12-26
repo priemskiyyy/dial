@@ -1,0 +1,318 @@
+src/contracts/attack.contracts.ts
+  a call that is not there
+    TS2367 This comparison appears to be unintentional because the types '"prints.get" | "prints.list" | "prints.order"' and '"prints.cancel"' have no overlap.
+  a company begins every story anew, so this is a function
+    TS2322 Type '{}' is not assignable to type '() => FakeAnswers<NoInfer<{ prints: { get: Call<"GET /prints/:print", und ... >; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }; }>>'.
+      Type '{}' provides no match for the signature '(): FakeAnswers<NoInfer<{ prints: { get: Call<"GET /prints/:pri ... dString; }, $strip>; }, $strip>, { ...; }, undefined, undefined, undefined>; list: Call<...>; order: Call<...>; }; }>>'.
+  an answer that this call does not have
+    TS2322 Type '() => { status: "no money"; }' is not assignable to type 'FakeAnswer<Call<"GET /prints/:print", undefine ... Number; currency: ZodString; }, $strip>; }, $strip>, { readonly 404: "not found"; }, undefined, undefined, undefined>>'.
+      Type '"no money"' is not assignable to type '"not found"'.
+  your code gets the same API, so a name in the path is needed here too
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ print: string; }'.
+      Property 'print' is missing in type '{}' but required in type '{ print: string; }'.
+  they send a text, and the schema makes a number of it
+    TS2322 Type 'number' is not assignable to type 'string'.
+  this name comes alone
+    TS2353 Object literal may only specify known properties, and 'taken' does not exist in type '{ readonly "no money"?: { missing: string; }; readonly 402?: { missing: string; }; }'.
+  no name of this call has data
+    TS2353 Object literal may only specify known properties, and 'get' does not exist in type '{ order?: { readonly "no money"?: { missing: string; }; readonly 402?: { missing: string; }; } | undefined; }'.
+  what comes with 409 is only its name
+    TS2353 Object literal may only specify known properties, and '409' does not exist in type '{ readonly "no money"?: { missing: string; }; readonly 402?: { missing: string; }; }'.
+  this name comes alone
+    TS2322 Type '() => { status: "taken"; data: { missing: string; }; }' is not assignable to type 'FakeAnswer<Call<"POST ... e<ZodString, ZodTransform<number, string>>; }, $strip>; }; readonly 409: "taken"; }, undefined, undefined, undefined>>'.
+      Type '{ missing: string; }' is not assignable to type 'never'.
+  a name that is described with data never comes alone
+    TS2322 Type '() => { status: "no money"; }' is not assignable to type 'FakeAnswer<Call<"POST /prints", undefined, Zod ... e<ZodString, ZodTransform<number, string>>; }, $strip>; }; readonly 409: "taken"; }, undefined, undefined, undefined>>'.
+      Property 'data' is missing in type '{ status: "no money"; }' but required in type '{ status: "no money"; data: { missing: string; }; }'.
+src/contracts/basics.contracts.ts
+  a write that costs money needs a key
+    TS2554 Expected 2 arguments, but got 1.
+  the address has a name in the path, and it was forgotten
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ print: string; }'.
+      Property 'print' is missing in type '{}' but required in type '{ print: string; }'.
+  a forgotten answer
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<Unavailable | { status: "not found"; }>' has no call signatures.
+  "no money" is not an answer of this call
+    TS2769 No overload matches this call.
+      Type '"no money"' is not assignable to type 'Pattern<"unavailable" | "ok" | "not found"> | undefined'.
+  a list has pages, one print has none
+    TS2339 Property 'all' does not exist on type '(input: { print: string; }, options?: CallOptions<undefined> | undefine ... id: string; state: "PRINTING" | "SENT"; price: { amount: number; currency: string; }; }; } | { status: "not found"; }>'.
+  a fake that answers something else
+    TS2322 Type '() => { id: number; }' is not assignable to type 'FakeAnswer<Call<"GET /prints/:print", undefined, ZodOb ... Number; currency: ZodString; }, $strip>; }, $strip>, { readonly 404: "not found"; }, undefined, undefined, undefined>>'.
+      Type '{ id: number; }' is missing the following properties from type '{ id: string; state: "PRINTING" | "SENT"; price: { amount: number; currency: string; }; }': state, price
+src/contracts/call.contracts.ts
+  a path starts with a slash
+    TS2345 Argument of type '"GET prints"' is not assignable to parameter of type '`GET /${string}` | `POST /${string}` | `PUT /${string}` | `PATCH /${string}` | `DELETE /${string}`'.
+  nobody can read an answer without a schema
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'CallDefinition<"GET /prints", undefined, StandardSchema, Record<never, never>, undefined, undefined, undefined>'.
+      Property 'output' is missing in type '{}' but required in type 'CallDefinition<"GET /prints", undefined, StandardSchema, Record<never, never>, undefined, undefined, undefined>'.
+  a name in the path is not a field of the input as well
+    TS2375 Type 'ZodObject<{ print: ZodString; }, $strip>' is not assignable to type 'ZodObject<{ print: ZodString; }, $s ... f input">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ print: ZodString; }, $strip>' but required in type 'Hint<"\"print\" stands in the path already. Take it out of input">'.
+  an object has no one way to stand in an address
+    TS2375 Type 'ZodObject<{ made: ZodObject<{ after: ZodString; }, $strip>; }, $strip>' is not assignable to type 'ZodOb ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ made: ZodObject<{ after: ZodString; }, $strip>; }, $strip>' but required in type 'Hint<"\"made\" cannot stand in the address of a GET. Only text, numbers, booleans and lists of them can">'.
+  neither has a list of them
+    TS2375 Type 'ZodObject<{ made: ZodArray<ZodObject<{ after: ZodString; }, $strip>>; }, $strip>' is not assignable to t ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ made: ZodArray<ZodObject<{ after: ZodString; }, $strip>>; }, ... red in type 'Hint<"\"made\" cannot stand in the address of a GET. Only text, numbers, booleans and lists of them can">'.
+  bytes only look like a list of numbers
+    TS2375 Type 'ZodObject<{ states: ZodInstanceOf<Uint8Array<ArrayBuffer>>; }, $strip>' is not assignable to type 'ZodOb ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ states: ZodInstanceOf<Uint8Array<ArrayBuffer>>; }, $strip>'  ... d in type 'Hint<"\"states\" cannot stand in the address of a GET. Only text, numbers, booleans and lists of them can">'.
+  one of the two would always refuse it
+    TS2375 Type 'ZodObject<{ made: ZodObject<{ after: ZodString; }, $strip>; }, $strip>' is not assignable to type 'ZodOb ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ made: ZodObject<{ after: ZodString; }, $strip>; }, $strip>' but required in type 'Hint<"\"made\" cannot stand in the address of a GET. Only text, numbers, booleans and lists of them can">'.
+  a number is a name as well
+    TS2375 Type 'ZodObject<{ 1: ZodObject<{ after: ZodString; }, $strip>; }, $strip>' is not assignable to type 'ZodObjec ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ 1: ZodObject<{ after: ZodString; }, $strip>; }, $strip>' but required in type 'Hint<"\"1\" cannot stand in a form. Only text, numbers, booleans and lists of them can">'.
+  a form is as flat as an address
+    TS2375 Type 'ZodObject<{ address: ZodObject<{ city: ZodString; }, $strip>; }, $strip>' is not assignable to type 'Zod ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ address: ZodObject<{ city: ZodString; }, $strip>; }, $strip>' but required in type 'Hint<"\"address\" cannot stand in a form. Only text, numbers, booleans and lists of them can">'.
+  a GET sends no body at all
+    TS2322 Type '"form"' is not assignable to type '"form" & Hint<"A GET has no body, so it cannot be a form. Its input stands in the address already">'.
+      Type 'string' is not assignable to type 'Hint<"A GET has no body, so it cannot be a form. Its input stands in the address already">'.
+  so nobody has to say it
+    TS2322 Type '"json"' is not assignable to type '"form"'.
+  a length does not hide the set beside it
+    TS2375 Type 'ZodPipe<ZodObject<{ length: ZodNumber; to: ZodString; }, $strip>, ZodTransform<{ length: number; labels: ... t of it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodPipe<ZodObject<{ length: ZodNumber; to: ZodString; }, $strip>, ZodTra ... ' but required in type 'Hint<"\"labels\" would be lost in JSON. Let the schema make a text, a number or a list of it">'.
+  neither has null
+    TS2375 Type 'ZodObject<{ after: ZodNullable<ZodString>; }, $strip>' is not assignable to type 'ZodObject<{ after: Zod ... hem can">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ after: ZodNullable<ZodString>; }, $strip>' but required in type 'Hint<"\"after\" cannot stand in the address of a GET. Only text, numbers, booleans and lists of them can">'.
+  a body that is no object cannot take the names of the path in
+    TS2375 Type 'ZodArray<ZodString>' is not assignable to type 'ZodArray<ZodString> & Hint<"The names in the path and th ...  object">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodArray<ZodString>' but required in type 'Hint<"The names in the path and the fields of input are one object, so input has to be an object">'.
+  a text is no object either
+    TS2375 Type 'ZodString' is not assignable to type 'ZodString & Hint<"The names in the path and the fields of input ar ...  object">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodString' but required in type 'Hint<"The names in the path and the fields of input are one object, so input has to be an object">'.
+  a set would arrive as {}
+    TS2375 Type 'ZodObject<{ tags: ZodOptional<ZodSet<ZodString>>; }, $strip>' is not assignable to type 'ZodObject<{ tag ... t of it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ tags: ZodOptional<ZodSet<ZodString>>; }, $strip>' but required in type 'Hint<"\"tags\" would be lost in JSON. Let the schema make a text, a number or a list of it">'.
+  a field that may be anything does not hide the set beside it
+    TS2375 Type 'ZodObject<{ extra: ZodUnknown; tags: ZodSet<ZodString>; }, $strip>' is not assignable to type 'ZodObject ... t of it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ extra: ZodUnknown; tags: ZodSet<ZodString>; }, $strip>' but required in type 'Hint<"\"tags\" would be lost in JSON. Let the schema make a text, a number or a list of it">'.
+  so would a file
+    TS2375 Type 'ZodObject<{ text: ZodString; picture: ZodFile; }, $strip>' is not assignable to type 'ZodObject<{ text:  ... t of it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ text: ZodString; picture: ZodFile; }, $strip>' but required in type 'Hint<"\"picture\" would be lost in JSON. Let the schema make a text, a number or a list of it">'.
+  a bigint cannot be written at all
+    TS2375 Type 'ZodObject<{ cents: ZodBigInt; }, $strip>' is not assignable to type 'ZodObject<{ cents: ZodBigInt; }, $s ... t of it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ cents: ZodBigInt; }, $strip>' but required in type 'Hint<"\"cents\" would be lost in JSON. Let the schema make a text, a number or a list of it">'.
+  a set is no list, and arrives as {}
+    TS2375 Type 'ZodPipe<ZodObject<{ rows: ZodArray<ZodString>; }, $strip>, ZodTransform<Set<string>, { rows: string[]; } ...  a list">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodPipe<ZodObject<{ rows: ZodArray<ZodString>; }, $strip>, ZodTransform< ... ng[]; }>>' but required in type 'Hint<"What this schema gives would be lost in JSON. Let it make an object or a list">'.
+  a map has no fields
+    TS2375 Type 'ZodMap<ZodString, ZodNumber>' is not assignable to type 'ZodMap<ZodString, ZodNumber> & Hint<"The names  ...  object">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodMap<ZodString, ZodNumber>' but required in type 'Hint<"The names in the path and the fields of input are one object, so input has to be an object">'.
+  neither has a date
+    TS2375 Type 'ZodDate' is not assignable to type 'ZodDate & Hint<"The names in the path and the fields of input are on ...  object">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type '_ZodDate<$ZodDateInternals<Date>>' but required in type 'Hint<"The names in the path and the fields of input are one object, so input has to be an object">'.
+  it may be an object, but this type forgot what it takes
+    TS2375 Type 'ZodType<{ quote: string; }, unknown, $ZodTypeInternals<{ quote: string; }, unknown>>' is not assignable  ...  Order>">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodType<{ quote: string; }, unknown, $ZodTypeInternals<{ quote: string;  ... required in type 'Hint<"This schema does not say what it takes. A z.ZodType<Order> does with z.ZodType<Order, Order>">'.
+  an address has fields, and no list
+    TS2375 Type 'ZodPipe<ZodObject<{ after: ZodString; }, $strip>, ZodTransform<string[], { after: string; }>>' is not as ... f a GET">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodPipe<ZodObject<{ after: ZodString; }, $strip>, ZodTransform<string[], ... equired in type 'Hint<"This schema does not always give an object, and only fields can stand in the address of a GET">'.
+  nor nothing at all
+    TS2375 Type 'ZodPipe<ZodObject<{ all: ZodBoolean; }, $strip>, ZodTransform<{ all: boolean; } | null, { all: boolean;  ... f a GET">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodPipe<ZodObject<{ all: ZodBoolean; }, $strip>, ZodTransform<{ all: boo ... equired in type 'Hint<"This schema does not always give an object, and only fields can stand in the address of a GET">'.
+  every call answers "ok" already
+    TS2322 Type '{ 404: "ok"; }' is not assignable to type '{ readonly 404: "ok"; } & Hint<"\"ok\" and \"unavailable\" are answers of every call already. Choose another name">'.
+      Property '[hint]' is missing in type '{ 404: "ok"; }' but required in type 'Hint<"\"ok\" and \"unavailable\" are answers of every call already. Choose another name">'.
+  a status is a number, and nobody ever answers "4xx"
+    TS2322 Type '{ "4xx": "their mistake"; }' is not assignable to type '{ readonly "4xx": "their mistake"; } & Hint<"A status is a number, such as 404">'.
+      Property '[hint]' is missing in type '{ "4xx": "their mistake"; }' but required in type 'Hint<"A status is a number, such as 404">'.
+  nor a name
+    TS2322 Type '{ notFound: "not found"; }' is not assignable to type '{ readonly notFound: "not found"; } & Hint<"A status is a number, such as 404">'.
+      Property '[hint]' is missing in type '{ notFound: "not found"; }' but required in type 'Hint<"A status is a number, such as 404">'.
+  a name without data is a text
+    TS2322 Type '{ name: string; }' is not assignable to type 'string | { name: string; data: StandardSchema; }'.
+      Property 'data' is missing in type '{ name: string; }' but required in type '{ name: string; data: StandardSchema; }'.
+  nobody can check data without a schema
+    TS2353 Object literal may only specify known properties, and 'missing' does not exist in type 'StandardSchema'.
+  every call answers "unavailable" already
+    TS2322 Type '{ 503: { name: "unavailable"; data: z.ZodObject<{ missing: z.ZodPipe<z.ZodString, z.ZodTransform<number, ... string>>; }, $strip>; }; } & Hint<"\"ok\" and \"unavailable\" are answers of every call already. Choose another name">'.
+      Property '[hint]' is missing in type '{ 503: { name: "unavailable"; data: z.ZodObject<{ missing: z.ZodPipe<z.Z ...  }; }' but required in type 'Hint<"\"ok\" and \"unavailable\" are answers of every call already. Choose another name">'.
+  nobody would read the headers of a refusal
+    TS2322 Type '{ 402: { name: "no money"; data: z.ZodObject<{ missing: z.ZodPipe<z.ZodString, z.ZodTransform<number, st ... dTransform<number, string>>; }, $strip>; }; } & Hint<"Beside a name there is only \"data\". Nobody reads \"headers\"">'.
+      Property '[hint]' is missing in type '{ 402: { name: "no money"; data: z.ZodObject<{ missing: z.ZodPipe<z.ZodS ...  }, z.core.$strip>; }; }' but required in type 'Hint<"Beside a name there is only \"data\". Nobody reads \"headers\"">'.
+  fetch gives every name in lower case
+    TS2375 Type 'ZodObject<{ Location: ZodString; }, $strip>' is not assignable to type 'ZodObject<{ Location: ZodString; ... se here">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ Location: ZodString; }, $strip>' but required in type 'Hint<"\"Location\" would never be there. The name of a header is in lower case here">'.
+  what comes is a text
+    TS2375 Type 'ZodObject<{ "x-parts": ZodNumber; }, $strip>' is not assignable to type 'ZodObject<{ "x-parts": ZodNumbe ... e of it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{ "x-parts": ZodNumber; }, $strip>' but required in type 'Hint<"\"x-parts\" comes as a text. A schema that begins with z.string() makes anything else of it">'.
+  a header has a name
+    TS2375 Type 'ZodString' is not assignable to type 'ZodString & Hint<"Headers are an object, such as z.object({ location: z.string() })">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodString' but required in type 'Hint<"Headers are an object, such as z.object({ location: z.string() })">'.
+  nor are they a list
+    TS2375 Type 'ZodArray<ZodString>' is not assignable to type 'ZodArray<ZodString> & Hint<"Headers are an object, such  ... ng() })">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodArray<ZodString>' but required in type 'Hint<"Headers are an object, such as z.object({ location: z.string() })">'.
+  this describes none
+    TS2375 Type 'ZodObject<{}, $strip>' is not assignable to type 'ZodObject<{}, $strip> & Hint<"Headers are an object, s ... ng() })">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodObject<{}, $strip>' but required in type 'Hint<"Headers are an object, such as z.object({ location: z.string() })">'.
+  the second shape would never come
+    TS2375 Type 'ZodUnion<readonly [ZodObject<{ location: ZodString; }, $strip>, ZodObject<{ Location: ZodString; }, $str ... se here">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodUnion<readonly [ZodObject<{ location: ZodString; }, $strip>, ZodObjec ... $strip>]>' but required in type 'Hint<"\"Location\" would never be there. The name of a header is in lower case here">'.
+  nobody knows this name, so nobody could handle it
+    TS2322 Type '{ 402: { name: string; data: z.ZodObject<{ missing: z.ZodPipe<z.ZodString, z.ZodTransform<number, string ... }; } & Hint<"Write the errors out right here, or put \"as const\" behind them, or nobody knows which names there are">'.
+      Property '[hint]' is missing in type '{ 402: { name: string; data: z.ZodObject<{ missing: z.ZodPipe<z.ZodStrin ...  type 'Hint<"Write the errors out right here, or put \"as const\" behind them, or nobody knows which names there are">'.
+  nobody knows which names there are
+    TS2322 Type 'ErrorNames' is not assignable to type 'ErrorNames & Hint<"Write the errors out right here, or put \"as const\" behind them, or nobody knows which names there are">'.
+      Property '[hint]' is missing in type 'ErrorNames' but required in type 'Hint<"Write the errors out right here, or put \"as const\" behind them, or nobody knows which names there are">'.
+  a key is required or not there
+    TS2322 Type '"optional"' is not assignable to type '"required"'.
+  a page that is asked for with a body has no address of its own
+    TS2345 Argument of type 'Call<"POST /prints/search", undefined, ZodObject<{ next: ZodNullable<ZodString>; total: ZodN ... t<{ next: ZodNullable<ZodString>; total: ZodNumber; }, $strip>, Record<never, never>, undefined, undefined, undefined>'.
+      Type '"POST /prints/search"' is not assignable to type '`GET /${string}`'.
+  the next page is an address
+    TS2322 Type 'number' is not assignable to type 'string'.
+  the address of this page is no text yet
+    TS2322 Type 'URL' is not assignable to type 'string'.
+  a page has the fields of its schema
+    TS2339 Property 'after' does not exist on type '{ next: string | null; total: number; }'.
+  a list has its pages already
+    TS2345 Argument of type 'Call<"GET /prints", undefined, ZodObject<{ next: ZodNullable<ZodString>; total: ZodNumber; } ... t<{ next: ZodNullable<ZodString>; total: ZodNumber; }, $strip>, Record<never, never>, undefined, undefined, undefined>'.
+      Type 'NextPage<{ next: string | null; total: number; }>' is not assignable to type 'undefined'.
+  somebody has to be called
+    TS2345 Argument of type '{ calls: { get: Call<"GET /prints/:print", undefined, z.ZodObject<{ id: z.ZodString; }, z.co ...  { readonly 404: "not found"; readonly 409: "not found"; readonly 410: "gone"; }, undefined, undefined, undefined>; }>'.
+      Property 'url' is missing in type '{ calls: { get: Call<"GET /prints/:print", undefined, z.ZodObject<{ id: z.Z ...  { readonly 404: "not found"; readonly 409: "not found"; readonly 410: "gone"; }, undefined, undefined, undefined>; }>'.
+  a minute is "1m"
+    TS2322 Type '"1 minute"' is not assignable to type '`${number}d` | `${number}h` | `${number}m` | `${number}s` | `${number}ms`'.
+  a week is "7d"
+    TS2322 Type '"1w"' is not assignable to type '`${number}d` | `${number}h` | `${number}m` | `${number}s` | `${number}ms` | undefined'.
+  a number does not say seconds or milliseconds
+    TS2322 Type 'number' is not assignable to type '`${number}d` | `${number}h` | `${number}m` | `${number}s` | `${number}ms` | undefined'.
+  a call is made with call()
+    TS2322 Type 'string' is not assignable to type 'Call | CallTree'.
+  a secret that may be missing is noticed here, and not at their door
+    TS2345 Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+src/contracts/caller.contracts.ts
+  an answer that has a token has to be read
+    TS2322 Type '() => Promise<Unavailable | { status: "ok"; data: null; }>' is not assignable to type 'Authenticate'.
+      Type '{ status: "ok"; data: null; }' is missing the following properties from type 'Unavailable': because, again
+  a call that names no errors has none
+    TS2769 No overload matches this call.
+      Type '"not found"' is not assignable to type 'Pattern<"unavailable" | "ok"> | undefined'.
+  the data is there when somebody looked at the status
+    TS2339 Property 'data' does not exist on type 'Unavailable | { status: "ok"; data: null; }'.
+      Property 'data' does not exist on type 'Unavailable'.
+  a key where nobody looks at it promises what it does not do
+    TS2322 Type 'string' is not assignable to type 'undefined'.
+  a key is a text, and a missing one is a second order
+    TS2322 Type 'undefined' is not assignable to type 'string'.
+  a key is not optional because the input is
+    TS2554 Expected 2 arguments, but got 0.
+  a name in the path is a text
+    TS2322 Type 'number' is not assignable to type 'string'.
+  a field that nobody described
+    TS2353 Object literal may only specify known properties, and 'state' does not exist in type '{ print: string; }'.
+  a call without an input has no field
+    TS2322 Type 'string' is not assignable to type 'never'.
+  a colon behind a letter is no name
+    TS2353 Object literal may only specify known properties, and 'send' does not exist in type '{ project: string; }'.
+  the second name of a part is a name
+    TS2345 Argument of type '{ lat: string; }' is not assignable to parameter of type '{ lat: string; lng: string; }'.
+      Property 'lng' is missing in type '{ lat: string; }' but required in type '{ lat: string; lng: string; }'.
+  a state that they do not know
+    TS2322 Type '"LOST"' is not assignable to type '"PRINTING" | "SENT" | undefined'.
+  an option that is misspelled does nothing
+    TS2561 Object literal may only specify known properties, but 'singal' does not exist in type 'CallOptions<undefined>'. Did you mean to write 'signal'?
+  a call that is not there
+    TS2339 Property 'cancel' does not exist on type 'Callers<{ get: Call<"GET /prints/:print", undefined, ZodObject<{ id: ... trip>; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }>'.
+  a reason that no error has
+    TS2367 This comparison appears to be unintentional because the types '"refused" | "unexpected" | "changed" | "wrong input"' and '"offline"' have no overlap.
+src/contracts/fake.contracts.ts
+  a header is a text
+    TS2322 Type '() => { status: "ok"; data: { id: string; state: "PRINTING" | "SENT"; price: { amount: number; currency: ... Number; currency: ZodString; }, $strip>; }, $strip>, { readonly 404: "not found"; }, undefined, undefined, undefined>>'.
+      Type 'number' is not assignable to type 'string'.
+  so nobody can call it there
+    TS2339 Property 'count' does not exist on type 'Dial<{ prints: { get: Call<"GET /prints/:print", undefined, ZodObject ... p>; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }; }>'.
+  and not among several either
+    TS2339 Property 'count' does not exist on type 'Dial<{ prints: { get: Call<"GET /prints/:print", undefined, ZodObject ... p>; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }; }>'.
+  a company that is not there
+    TS2353 Object literal may only specify known properties, and 'letters' does not exist in type 'FakeAnswers<{ prints:  ...  }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }; }; }>'.
+  something that nobody described
+    TS2353 Object literal may only specify known properties, and 'get' does not exist in type '{ "~dial": { url: string; calls: Call | CallTree; }; }'.
+  an answer of another call
+    TS2322 Type '() => { status: "no money"; }' is not assignable to type 'FakeAnswer<Call<"GET /prints/:print", undefine ... Number; currency: ZodString; }, $strip>; }, $strip>, { readonly 404: "not found"; }, undefined, undefined, undefined>>'.
+      Type '"no money"' is not assignable to type '"not found"'.
+  nobody knows when to ask again
+    TS2322 Type '() => { status: "unavailable"; because: "offline"; }' is not assignable to type 'FakeAnswer<Call<"GET /p ... Number; currency: ZodString; }, $strip>; }, $strip>, { readonly 404: "not found"; }, undefined, undefined, undefined>>'.
+      Property 'again' is missing in type '{ status: "unavailable"; because: "offline"; }' but required in type 'Unavailable'.
+  a call that is not there
+    TS2353 Object literal may only specify known properties, and 'cancel' does not exist in type 'FakeAnswers<{ get: Call ... trip>; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }>'.
+  only a call with pages is asked for one
+    TS2339 Property 'page' does not exist on type '{ key: undefined; }'.
+  data with a status of its own looks like an answer, so it has to say which one it is
+    TS2322 Type '() => { status: "failed"; }' is not assignable to type 'FakeAnswer<Call<"GET /jobs/:job", undefined, ZodObject<{ status: ZodEnum<{ failed: "failed"; ok: "ok"; }>; }, $strip>, Record<never, never>, undefined, undefined, undefined>>'.
+      Property 'data' is missing in type '{ status: "failed"; }' but required in type '{ status: "ok"; data: { status: "failed" | "ok"; }; headers?: SaidHeaders | undefined; }'.
+  an answer is what a function returns
+    TS2322 Type '{ id: string; state: "PRINTING" | "SENT"; price: { amount: number; currency: string; }; }' is not assign ... Number; currency: ZodString; }, $strip>; }, $strip>, { readonly 404: "not found"; }, undefined, undefined, undefined>>'.
+      Type '{ id: string; state: "PRINTING" | "SENT"; price: { amount: number; currency: string; }; }' provides no m ... TING"; SENT: "SENT"; }>; price: ZodObject<...>; }, $strip>, { ...; }, undefined, undefined, undefined>> | Promise<...>'.
+  TypeScript takes a class or an interface only where it knows every name
+    TS2345 Argument of type 'Services' is not assignable to parameter of type '{ [x: string]: { "~dial": { url: string; calls: Call | CallTree; }; }; }'.
+      Index signature for type 'string' is missing in type 'Services'.
+  one of them is missing
+    TS2322 Type '() => { status: "ok"; data: null; headers: { location: string; }; }' is not assignable to type 'FakeAnsw ... -parts": ZodCoercedNumber<unknown>; "x-state": ZodOptional<ZodEnum<{ open: "open"; closed: "closed"; }>>; }, $strip>>>'.
+      Property '"x-parts"' is missing in type '{ location: string; }' but required in type 'TextsOf<{ location: string; "x-parts": unknown; "x-state"?: "open" | "closed" | undefined; }>'.
+  they are never a number on the wire
+    TS2322 Type '() => { status: "ok"; data: null; headers: { location: string; "x-parts": number; }; }' is not assignabl ... -parts": ZodCoercedNumber<unknown>; "x-state": ZodOptional<ZodEnum<{ open: "open"; closed: "closed"; }>>; }, $strip>>>'.
+      Type 'number' is not assignable to type 'string'.
+  a state that is none
+    TS2322 Type '() => { status: "ok"; data: null; headers: { location: string; "x-parts": string; "x-state": "gone"; };  ... -parts": ZodCoercedNumber<unknown>; "x-state": ZodOptional<ZodEnum<{ open: "open"; closed: "closed"; }>>; }, $strip>>>'.
+      Type '"gone"' is not assignable to type '"open" | "closed" | undefined'.
+  the data alone are not everything
+    TS2322 Type '() => null' is not assignable to type 'FakeAnswer<Call<"POST /uploads", undefined, ZodNull, Record<never ... -parts": ZodCoercedNumber<unknown>; "x-state": ZodOptional<ZodEnum<{ open: "open"; closed: "closed"; }>>; }, $strip>>>'.
+      Type 'null' is not assignable to type 'Said<Call<"POST /uploads", undefined, ZodNull, Record<never, never>, un ... parts": ZodCoercedNumber<unknown>; "x-state": ZodOptional<ZodEnum<{ open: "open"; closed: "closed"; }>>; }, $strip>>>>'.
+src/contracts/stress.contracts.ts
+  a call that is not there
+    TS7053 Element implicitly has an 'any' type because expression of type '"prints.cancel"' can't be used to index type  ... : string]: number; }; "prints.list"?: { [answer: string]: number; }; "prints.order"?: { [answer: string]: number; }; }'.
+      Property 'prints.cancel' does not exist on type '{ "prints.get"?: { [answer: string]: number; }; "prints.list"?: { [answer: string]: number; }; "prints.order"?: { [answer: string]: number; }; }'.
+  a trouble that nobody has
+    TS2353 Object literal may only specify known properties, and '"on holiday"' does not exist in type '{ offline?: number; "too slow"?: number; "too busy"?: number; broken?: number; }'.
+  the secret has no place in a stress
+    TS2353 Object literal may only specify known properties, and 'auth' does not exist in type 'Pick<DialOptions, "limit" | "timeout" | "tries">'.
+  nobody knows what to run
+    TS1360 Type '{ answers: () => {}; }' does not satisfy the expected type 'Stress<{ prints: { get: Call<"GET /prints/:p ... p>; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }; }>'.
+      Property 'act' is missing in type '{ answers: () => {}; }' but required in type 'Stress<{ prints: { get: Call< ... p>; }, $strip>, { readonly 402: "no money"; readonly 422: "wrong address"; }, "required", undefined, undefined>; }; }>'.
+src/contracts/wide.contracts.ts
+  the new one takes another field
+    TS2345 Argument of type '{ cents: number; }' is not assignable to parameter of type '{ total: number; cents: number; }'.
+      Property 'total' is missing in type '{ cents: number; }' but required in type '{ total: number; cents: number; }'.
+  the new one takes a field
+    TS2554 Expected 1-2 arguments, but got 0.
+  the new one has no pages
+    TS2339 Property 'all' does not exist on type '(input?: { [name: string]: never; } | undefined, options?: CallOptions<undefined> | undefined) => Promise<Unavailable | { status: "ok"; data: { next: string | null; }; }>'.
+  nor does a fake of it know which one is wanted
+    TS2339 Property 'page' does not exist on type '{ key: undefined; }'.
+  a field that is named `status` could be an answer
+    TS2322 Type '() => { status: "SENT"; }' is not assignable to type 'FakeAnswer<Call<"GET /named", undefined, ZodObject<{ status: ZodString; }, $loose>, Record<never, never>, undefined, undefined, undefined>>'.
+      Property 'data' is missing in type '{ status: "SENT"; }' but required in type '{ status: "ok"; data: { [x: string]: unknown; status: string; }; headers?: SaidHeaders | undefined; }'.
+  neither of the two has this field
+    TS2353 Object literal may only specify known properties, and 'fax' does not exist in type '{ email?: string | undefined; } | { phone?: string | undefined; }'.
+  the name in the path is still needed
+    TS2554 Expected 1-2 arguments, but got 0.
+  there is no field to pass
+    TS2322 Type 'string' is not assignable to type 'never'.
+  nobody could pass the name in the path, as every field is a number
+    TS2375 Type 'ZodRecord<ZodString, ZodNumber>' is not assignable to type 'ZodRecord<ZodString, ZodNumber> & Hint<"\"ca ... no text">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodRecord<ZodString, ZodNumber>' but required in type 'Hint<"\"cart\" stands in the path and is a text. This input takes any field, but no text">'.
+  a list that nobody may change is a list too
+    TS2375 Type 'ZodReadonly<ZodArray<ZodString>>' is not assignable to type 'ZodReadonly<ZodArray<ZodString>> & Hint<"Th ...  object">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodReadonly<ZodArray<ZodString>>' but required in type 'Hint<"The names in the path and the fields of input are one object, so input has to be an object">'.
+  nobody knows which names it has
+    TS2353 Object literal may only specify known properties, and 'print' does not exist in type '{ [hint]: "Nobody knows this path. Write it out, keep it with <const Path extends string>, or name the call: helper<typeof get>(...)"; }'.
+  so nobody can leave them out either
+    TS2554 Expected 1-2 arguments, but got 0.
+  nor of any route
+    TS2353 Object literal may only specify known properties, and 'print' does not exist in type '{ [hint]: "Nobody knows this path. Write it out, keep it with <const Path extends string>, or name the call: helper<typeof get>(...)"; }'.
+  this one forgot them, although it begins with a folder
+    TS2353 Object literal may only specify known properties, and 'print' does not exist in type '{ [hint]: "Nobody knows this path. Write it out, keep it with <const Path extends string>, or name the call: helper<typeof get>(...)"; }'.
+  so nobody can leave them out either
+    TS2554 Expected 1-2 arguments, but got 0.
+  nobody knows which calls there are
+    TS18046 'unknown.prints' is of type 'unknown'.
+  so it has to be told
+    TS2345 Argument of type '(input: { print: string; }, options: CallOptions<"required">) => Promise<Unavailable | { sta ... tus: string; data: unknown; } | { status: "ok"; data: unknown; } | { status: "ok"; data: unknown; headers: unknown; }>'.
+      Property 'print' is missing in type '{ [hint]: "Nobody knows this path. Write it out, keep it with <const Path extends string>, or name the call: helper<typeof get>(...)"; }' but required in type '{ print: string; }'.
