@@ -1,0 +1,13 @@
+node_modules/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+*.tgz
+.artifacts/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+.oracle-gaps*
