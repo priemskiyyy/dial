@@ -1,0 +1,20 @@
+packages:
+  - packages/*
+  - tools/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
+# A transitive dependency cannot come from a git or tarball URL, and an
+# install script nobody listed under allowBuilds fails the install.
+blockExoticSubdeps: true
+strictDepBuilds: true
+
+allowBuilds:
+  esbuild: true
+
+# VitePress asks for a Vite 5 whose development server has known holes, and no
+# repaired one of that line. It builds the same pages with this one.
+overrides:
+  vitepress>vite: 6.4.6

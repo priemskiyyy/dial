@@ -1,0 +1,52 @@
+{
+  "name": "dial-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "format": "prettier --write .",
+    "lint:prettier": "prettier --check .",
+    "lint:typescript": "tsc --noEmit && pnpm -r lint:typescript",
+    "lint:eslint": "eslint . --max-warnings 0",
+    "lint:words": "node scripts/verify-words.mjs",
+    "test:lint": "node scripts/verify-lint-rules.mjs",
+    "test:contracts": "node scripts/verify-contracts.mjs",
+    "test:any": "node scripts/verify-no-any.mjs",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:scale": "node scripts/verify-scale.mjs",
+    "test:package": "node scripts/verify-packages.mjs",
+    "test:runtimes": "node scripts/verify-runtimes.mjs",
+    "test:mutation": "node scripts/mutate.mjs",
+    "test:gaps": "oracle-gaps --package packages/core --ordinary --source src/utils/internal/createSender.ts,src/utils/internal/createCallers.ts,src/utils/internal/findNextAddress.ts,src/utils/internal/decideWait.ts,src/utils/internal/judgeStatus.ts",
+    "build:docs": "vitepress build docs && node scripts/verify-docs.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "verify:snippets": "node scripts/verify-snippets.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@tanstack/oracles": "0.0.7",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "arktype": "3.0.11",
+    "effect": "4.2.1",
+    "eslint": "9.39.5",
+    "fast-check": "4.11.1",
+    "prettier": "3.10.3",
+    "publint": "0.3.25",
+    "ts-pattern": "5.9.2",
+    "tsdown": "0.23.11",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "valibot": "1.6.0",
+    "vitepress": "1.6.4",
+    "vitest": "5.1.2",
+    "zod": "4.6.7",
+    "zod-3": "npm:zod@3.25.76"
+  }
+}
