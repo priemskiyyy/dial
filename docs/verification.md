@@ -30,6 +30,6 @@ description: "Which claims were run, on what, and which were not."
 - **Cloudflare itself.** Its runtime ran on this machine, and nothing was deployed. The tests, the types and the command run on Node only.
 - **Windows and macOS.**
 - **Many calls over days.** The longest run was one of 50 seconds, once: 91,000 calls to a server on this machine, with cut lines, errors, silence and callers who left. The memory stayed as it was, and no listener was left behind.
-- **The lowest versions, only once.** The samples of [Getting started](./getting-started.md) compile on TypeScript 5.4.5, and `forEffect` ran with Effect 4.1.4. On that old TypeScript, the declarations of Effect itself need `skipLibCheck`. `pnpm check` runs on newer ones.
+- **The lowest versions, only once.** The samples of [Getting started](./getting-started.md) compile on TypeScript 5.4.5, and `effect` ran with Effect 4.1.4. On that old TypeScript, the declarations of Effect itself need `skipLibCheck`. `pnpm check` runs on newer ones.
 - **What a call costs, only once.** To a server on this machine, a `GET` took 165 microseconds, and 155 with a bare `fetch` and the same schema.
 - **How many seconds the types take, only once.** An API with 1,000 calls took 2.7 seconds on TypeScript 6 and 0.6 on TypeScript 7.

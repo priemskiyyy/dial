@@ -19,7 +19,7 @@ Nothing has been published yet. [RELEASING.md](RELEASING.md) has the steps.
 
 ## @priemskiyyy/dial-effect 0.1.0 - Unreleased
 
-- First release. `forEffect`: the same calls as effects, with every answer that is no data as a tagged failure. An interrupted fiber stops the request.
+- First release. `effect`: the same calls as effects, with every answer that is no data as a tagged failure. An interrupted fiber stops the request.
 
 ## @priemskiyyy/dial-cli 0.1.0 - Unreleased
 

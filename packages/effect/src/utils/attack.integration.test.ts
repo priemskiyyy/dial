@@ -1,7 +1,7 @@
 import { call, dial } from "@priemskiyyy/dial";
 import { attack, stress } from "@priemskiyyy/dial/testing";
 import { Effect } from "effect";
-import { forEffect } from "src/index";
+import { effect } from "src/index";
 import { expect, test } from "vitest";
 import { z } from "zod";
 
@@ -40,7 +40,7 @@ test("an effect tells everything that the call tells, whatever goes wrong", asyn
 
   const effects = await collect((api) =>
     Effect.runPromise(
-      forEffect(api)
+      effect(api)
         .order({}, { key: "job-1" })
         .pipe(
           Effect.match({
@@ -62,7 +62,7 @@ test("a retry keeps the key that it was given, and orders twice when it makes a 
     Effect.suspend(() => {
       keys += 1;
 
-      return forEffect(api).order({}, { key: `key-${keys}` });
+      return effect(api).order({}, { key: `key-${keys}` });
     });
 
   const check = ({ done }: { done: unknown[] }) => {
@@ -73,7 +73,7 @@ test("a retry keeps the key that it was given, and orders twice when it makes a 
     answers,
     act: (api) =>
       Effect.runPromise(
-        forEffect(api)
+        effect(api)
           .order({}, { key: "job-1" })
           .pipe(Effect.retry({ times: 2 }), Effect.ignore),
       ),
@@ -100,7 +100,7 @@ test("many effects at once, each with its own key, order each thing once", async
     atOnce: 50,
     act: (api, run) =>
       Effect.runPromise(
-        forEffect(api)
+        effect(api)
           .order({}, { key: `job-${run}` })
           .pipe(Effect.retry({ times: 10 })),
       ),

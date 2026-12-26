@@ -182,11 +182,11 @@ A fake answers only what the real company could. Another shape does not compile,
 ## With Effect
 
 ```ts
-import { forEffect } from "@priemskiyyy/dial-effect";
+import { effect } from "@priemskiyyy/dial-effect";
 import { Effect } from "effect";
 import { prints } from "src/prints";
 
-const state = forEffect(prints)
+const state = effect(prints)
   .get({ print: "print-1" })
   .pipe(
     Effect.map((print) => print.state),
@@ -212,7 +212,7 @@ console.log(await Effect.runPromise(state));
 | --------------------------------------------- | ----------------------------------------------------------------- |
 | [`@priemskiyyy/dial`](packages/core)          | `dial`, `call`, `pages`, `bearer`, 5.3 KB minified and compressed |
 | `@priemskiyyy/dial/testing`                   | `fake`, `attack` and `stress`                                     |
-| [`@priemskiyyy/dial-effect`](packages/effect) | `forEffect`                                                       |
+| [`@priemskiyyy/dial-effect`](packages/effect) | `effect`                                                          |
 | [`@priemskiyyy/dial-cli`](packages/cli)       | the command `dial-stress`                                         |
 
 ## More

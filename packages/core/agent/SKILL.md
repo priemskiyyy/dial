@@ -91,7 +91,7 @@ for await (const page of prints.list.all()) {
 
 - **A date in an answer is a text.** Read it with `z.iso.datetime({ offset: true }).transform((text) => new Date(text))`. `z.date()` always throws, and `z.coerce.date()` makes 1970 out of a `null`.
 - **The key names the intention**: the id of a job or an order, which is still the same after a restart. Never `randomUUID()` at the call. Two calls of one job take two keys, `${job.id}-order` and `${job.id}-letter`. Where the id is a number that a database counts, put the name of the app in front, as every other database counts from 1 as well. After a refusal, another input takes a new key.
-- With Effect, `forEffect(prints)` from `@priemskiyyy/dial-effect` gives the same calls as effects. Make the key outside of what `Effect.retry` repeats.
+- With Effect, `effect(prints)` from `@priemskiyyy/dial-effect` gives the same calls as effects. Make the key outside of what `Effect.retry` repeats.
 - `unavailable` comes after every try that is safe. Do not write a loop around it. Hand `again.in` to a job queue, or tell the user.
 - After a write, `unavailable` may still mean that it was done. Ask again with the same key.
 - `"changed"` after a write means that they did it, and that only the answer could not be read. When the message names a 4xx, such as 402, they refused it, unless it ends with "An earlier try may have done it."

@@ -26,11 +26,11 @@ export const prints = dial({
 ```
 
 ```ts
-import { forEffect } from "@priemskiyyy/dial-effect";
+import { effect } from "@priemskiyyy/dial-effect";
 import { Effect } from "effect";
 import { prints } from "src/prints";
 
-const printer = forEffect(prints);
+const printer = effect(prints);
 
 const program = Effect.gen(function* () {
   const print = yield* printer.get({ print: "print-1" });
@@ -62,11 +62,11 @@ console.log(await Effect.runPromise(program));
 
 ## In tests
 
-[`fake`, `attack` and `stress`](./testing.md) give you an API like the real one, and `forEffect` takes it. So let your code take the API as well:
+[`fake`, `attack` and `stress`](./testing.md) give you an API like the real one, and `effect` takes it. So let your code take the API as well:
 
 ```ts
 import { call, dial } from "@priemskiyyy/dial";
-import { forEffect } from "@priemskiyyy/dial-effect";
+import { effect } from "@priemskiyyy/dial-effect";
 import { attack } from "@priemskiyyy/dial/testing";
 import { Effect } from "effect";
 import { expect, test } from "vitest";
@@ -85,7 +85,7 @@ const prints = dial({
 });
 
 const orderPrint = (api: typeof prints, job: { id: string; quote: string }) =>
-  forEffect(api)
+  effect(api)
     .order({ quote: job.quote }, { key: job.id })
     .pipe(
       Effect.retry({ times: 1 }),

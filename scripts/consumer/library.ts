@@ -5,7 +5,7 @@ import type {
   Route,
   StandardSchema,
 } from "@priemskiyyy/dial";
-import { forEffect } from "@priemskiyyy/dial-effect";
+import { effect } from "@priemskiyyy/dial-effect";
 import { fake, stress } from "@priemskiyyy/dial/testing";
 import { z } from "zod";
 import { prints } from "./prints.js";
@@ -13,9 +13,9 @@ import { prints } from "./prints.js";
 // What somebody exports from a package of their own. TypeScript writes its types down, and can only use names that Dial exports.
 
 export const order = (quote: string, key: string) =>
-  forEffect(prints).order({ quote }, { key });
+  effect(prints).order({ quote }, { key });
 
-export const printer = forEffect(prints);
+export const printer = effect(prints);
 
 export const describe = <
   const R extends Route,

@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { bearer, call, dial, DialError, pages } from "@priemskiyyy/dial";
 import type { Answer } from "@priemskiyyy/dial";
 import { attack, fake, stress } from "@priemskiyyy/dial/testing";
-import { forEffect } from "@priemskiyyy/dial-effect";
+import { effect } from "@priemskiyyy/dial-effect";
 import { Effect } from "effect";
 import { z } from "zod";
 
@@ -90,7 +90,7 @@ said.push(`${stories} stories`);
 
 said.push(
   await Effect.runPromise(
-    forEffect(open("secret"))
+    effect(open("secret"))
       .prints.get({ print: "none" })
       .pipe(
         Effect.map(({ id }) => id),

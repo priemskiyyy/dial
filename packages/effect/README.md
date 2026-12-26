@@ -4,7 +4,7 @@ The calls of [`@priemskiyyy/dial`](https://github.com/priemskiyyy/dial#readme) a
 
 ```ts
 import { bearer, call, dial } from "@priemskiyyy/dial";
-import { forEffect } from "@priemskiyyy/dial-effect";
+import { effect } from "@priemskiyyy/dial-effect";
 import { Effect } from "effect";
 import { env } from "src/env";
 import { z } from "zod";
@@ -20,7 +20,7 @@ const prints = dial({
   },
 });
 
-const printer = forEffect(prints);
+const printer = effect(prints);
 
 const findPrint = (print: string) =>
   printer.get({ print }).pipe(

@@ -9,15 +9,15 @@ import { createEffects } from "src/utils/internal/createEffects";
  *
  * @example
  * ```ts
- * const printer = forEffect(prints);
+ * const printer = effect(prints);
  *
  * const print = yield* printer.prints.get({ print: "print-1" });
  * // fails with { _tag: "not found" } | { _tag: "unavailable", because, again }
  * ```
  */
-export function forEffect<T extends CallTree>(api: Dial<T>): Effects<T>;
+export function effect<T extends CallTree>(api: Dial<T>): Effects<T>;
 
-export function forEffect({
+export function effect({
   // How the API was described. Everything else in it is a call or a group.
   "~dial": _described,
   ...callers

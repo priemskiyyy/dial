@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { Effect, Fiber } from "effect";
-import { forEffect } from "src/index";
+import { effect } from "src/index";
 import { openPrints } from "src/utils/prints.fixture";
 import { afterAll, beforeAll, expect, test, vi } from "vitest";
 
@@ -29,7 +29,7 @@ const open = () => {
     throw new Error("The server has no port.");
   }
 
-  return forEffect(openPrints({ url: `http://127.0.0.1:${address.port}` }));
+  return effect(openPrints({ url: `http://127.0.0.1:${address.port}` }));
 };
 
 test("interrupting the fiber stops the request, and nothing is tried again", async () => {

@@ -9,7 +9,7 @@ import type { UnavailableFailure } from "src/types/UnavailableFailure";
  *
  * @example
  * ```ts
- * const printer: Effects<typeof calls> = forEffect(prints);
+ * const printer: Effects<typeof calls> = effect(prints);
  * ```
  */
 export type Effects<T extends CallTree> = {

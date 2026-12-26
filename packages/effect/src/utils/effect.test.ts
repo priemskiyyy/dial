@@ -1,7 +1,7 @@
 import { DialError } from "@priemskiyyy/dial";
 import { fake } from "@priemskiyyy/dial/testing";
 import { Cause, Effect, Exit, Schedule } from "effect";
-import { forEffect } from "src/index";
+import { effect } from "src/index";
 import { cleanMemory } from "src/utils/cleanMemory.fixture";
 import { findLeftovers } from "src/utils/findLeftovers.fixture";
 import { openPrints } from "src/utils/prints.fixture";
@@ -46,7 +46,7 @@ test("the data is the value, and the rest are errors with a tag", async () => {
 
   const run = (print: string) =>
     Effect.runPromise(
-      forEffect(api)
+      effect(api)
         .prints.get({ print })
         .pipe(
           Effect.map(({ id }) => id),
@@ -70,7 +70,7 @@ test("an error of a name with data has them too", async () => {
   });
 
   const told = await Effect.runPromise(
-    forEffect(api)
+    effect(api)
       .prints.order({ text: "a" }, { key: "k" })
       .pipe(
         Effect.map(({ id }) => id),
@@ -95,7 +95,7 @@ test("the value has the headers beside its data, where a call describes them", a
     },
   });
 
-  const upload = forEffect(api).prints.upload({ print: "1" });
+  const upload = effect(api).prints.upload({ print: "1" });
 
   expect(await Effect.runPromise(upload)).toEqual({
     data: null,
@@ -112,7 +112,7 @@ test("an error has everything that the answer had, with a tag instead of a statu
     }),
   });
 
-  expect(await Effect.runPromise(Effect.flip(forEffect(api).ping()))).toEqual({
+  expect(await Effect.runPromise(Effect.flip(effect(api).ping()))).toEqual({
     _tag: "unavailable",
     because: "too busy",
     again: { in: "7s" },
@@ -140,7 +140,7 @@ test("nothing is sent before it runs, and every run sends it again with the same
     },
   });
 
-  const order = forEffect(api).prints.order({ text: "x" }, { key: "job-1" });
+  const order = effect(api).prints.order({ text: "x" }, { key: "job-1" });
 
   expect(sent).toEqual([]);
   expect(
@@ -156,7 +156,7 @@ test("what nobody can act on is a defect, and not an error", async () => {
 
   const exit = await Effect.runPromiseExit(
     // `catch` sees errors only.
-    forEffect(refused)
+    effect(refused)
       .prints.get({ print: "1" })
       .pipe(Effect.catch(() => Effect.succeed("handled"))),
   );
@@ -172,7 +172,7 @@ test("what nobody can act on is a defect, and not an error", async () => {
 test("a signal that lives as long as the app remembers no effect", async () => {
   const { signal } = new AbortController();
   const { api } = fake(prints, { prints: { get: () => ({ id: "1" }) } });
-  const get = forEffect(api).prints.get({ print: "1" }, { signal });
+  const get = effect(api).prints.get({ print: "1" }, { signal });
 
   await Effect.runPromise(get);
   await Effect.runPromise(get);
@@ -191,7 +191,7 @@ test("nor does it when the memory was cleaned up while the effect ran", async ()
 
   const { api } = fake(prints, { prints: { get: () => answered } });
 
-  const get = forEffect(api).prints.get({ print: "1" }, { signal });
+  const get = effect(api).prints.get({ print: "1" }, { signal });
 
   // More than one, as the last one is held a little longer.
   const running = Promise.all([1, 2, 3].map(() => Effect.runPromise(get)));
@@ -207,7 +207,7 @@ test("a mistake is a defect, also when its own signal is over", async () => {
   const { api } = fake(prints, { prints: { order: () => ({ id: "1" }) } });
 
   const exit = await Effect.runPromiseExit(
-    forEffect(api).prints.order(
+    effect(api).prints.order(
       { text: "Hi" },
       { key: "", signal: AbortSignal.abort() },
     ),
@@ -223,7 +223,7 @@ test("a signal of its own interrupts, also one that was over before", async () =
   const { api, sent } = fake(prints, { ping: () => null });
 
   const over = await Effect.runPromiseExit(
-    forEffect(api).ping({}, { signal: AbortSignal.abort() }),
+    effect(api).ping({}, { signal: AbortSignal.abort() }),
   );
 
   expect(getEnd(over)).toEqual({ defects: [], isInterrupted: true });
@@ -231,7 +231,5 @@ test("a signal of its own interrupts, also one that was over before", async () =
 
   const { signal } = new AbortController();
 
-  expect(
-    await Effect.runPromise(forEffect(api).ping({}, { signal })),
-  ).toBeNull();
+  expect(await Effect.runPromise(effect(api).ping({}, { signal }))).toBeNull();
 });

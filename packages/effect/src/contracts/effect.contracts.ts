@@ -1,13 +1,13 @@
 import type { Unavailable } from "@priemskiyyy/dial";
 import { Effect } from "effect";
-import { forEffect } from "src/index";
+import { effect } from "src/index";
 import type { Failure } from "src/index";
 import { openPrints } from "src/utils/prints.fixture";
 
 // Wrong on purpose. `pnpm test:contracts` reads what TypeScript says about it.
 
 const prints = openPrints();
-const printer = forEffect(prints);
+const printer = effect(prints);
 const get = printer.prints.get({ print: "1" });
 
 type Identity<T> = <U>(value: U) => U extends T ? 1 : 2;
@@ -52,7 +52,7 @@ const handled = get.pipe(
 
 true satisfies Equal<Effect.Error<typeof handled>, never>;
 
-const run = <A>(effect: Effect.Effect<A>) => Effect.runPromise(effect);
+const run = <A>(work: Effect.Effect<A>) => Effect.runPromise(work);
 
 await run(handled);
 

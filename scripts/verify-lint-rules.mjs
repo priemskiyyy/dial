@@ -146,7 +146,7 @@ const overrides = [
   ],
   [
     core,
-    "import { forEffect } from '@priemskiyyy/dial-effect';\nexport const value = forEffect;",
+    "import { effect } from '@priemskiyyy/dial-effect';\nexport const value = effect;",
     syntax,
     "depends on nothing",
   ],
