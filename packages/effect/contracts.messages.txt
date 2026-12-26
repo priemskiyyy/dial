@@ -1,0 +1,19 @@
+src/contracts/effect.contracts.ts
+  an answer that nobody handles
+    TS2379 Argument of type 'Effect<{ id: string; }, UnavailableFailure | { _tag: "not found"; }, never>' is not assignab ... r, never>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type 'UnavailableFailure' is not assignable to type 'never'.
+  one of the two is still there
+    TS2379 Argument of type 'Effect<{ id: string; } | { id: string; }, UnavailableFailure, never>' is not assignable to p ... r, never>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type 'UnavailableFailure' is not assignable to type 'never'.
+  a tag that this call never has
+    TS2345 Argument of type '"no money"' is not assignable to parameter of type '"unavailable" | "not found" | readonly ["unavailable" | "not found", ...("unavailable" | "not found")[]]'.
+  a write that costs money needs a key here too
+    TS2554 Expected 2 arguments, but got 1.
+  a name in the path was forgotten
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ print: string; }'.
+      Property 'print' is missing in type '{}' but required in type '{ print: string; }'.
+  a call that is not there
+    TS2339 Property 'cancel' does not exist on type 'Effects<{ get: Call<"GET /prints/:print", undefined, ZodObject<{ id: ... strip>, Record<never, never>, undefined, NextPage<{ prints: { id: string; }[]; next: string | null; }>, undefined>; }>'.
+  the description of the API is no call
+    TS7053 Element implicitly has an 'any' type because expression of type '"~dial"' can't be used to index type 'Effects ...  undefined>; }; ping: Call<"GET /ping", undefined, ZodNull, Record<never, never>, undefined, undefined, undefined>; }>'.
+      Property '~dial' does not exist on type 'Effects<{ prints: { get: Call<"GET /prints/:print", undefined, ZodObj ...  undefined>; }; ping: Call<"GET /ping", undefined, ZodNull, Record<never, never>, undefined, undefined, undefined>; }>'.
