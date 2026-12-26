@@ -1,0 +1,52 @@
+name: check
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    # The planted bugs take most of it, on the two processors of a small runner.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: "22.18.0"
+            # No planted bug depends on the version, and they take most of the time.
+            options: "--without test:mutation"
+          - node: "24"
+            options: ""
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+
+      # Each one has a `fetch` of its own, and workerd is what Cloudflare runs. They are programs, and npm is only how they come here. `pnpm test:runtimes` runs on whatever it finds.
+      - name: Set up Bun, Deno and workerd
+        run: npm install --global bun@1.5.0 deno@2.9.10 workerd@1.20261217.1
+
+      # The same command as on every machine, so that a green check here and there mean the same.
+      - name: All checks
+        run: pnpm check ${{ matrix.options }}
