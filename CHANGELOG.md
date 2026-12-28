@@ -1,8 +1,8 @@
 # Changelog
 
-Nothing has been published yet. [RELEASING.md](RELEASING.md) has the steps.
+[RELEASING.md](RELEASING.md) has the steps.
 
-## @priemskiyyy/dial 0.1.0 - Unreleased
+## @priemskiyyy/dial 0.1.0 - 2026-12-28
 
 - First release. `dial`, `call`, `pages` and `bearer`: typed calls to the API of another company, with every answer checked and named.
 - `GET`, `PUT` and `DELETE` are tried again, `POST` and `PATCH` only with a `key`. A second try that hears 409 waits for the first one.
@@ -17,10 +17,10 @@ Nothing has been published yet. [RELEASING.md](RELEASING.md) has the steps.
 - All three take several APIs as well, for code that needs more than one company.
 - A skill for agents in `agent/SKILL.md` of the package.
 
-## @priemskiyyy/dial-effect 0.1.0 - Unreleased
+## @priemskiyyy/dial-effect 0.1.0 - 2026-12-28
 
 - First release. `effect`: the same calls as effects, with every answer that is no data as a tagged failure. An interrupted fiber stops the request.
 
-## @priemskiyyy/dial-cli 0.1.0 - Unreleased
+## @priemskiyyy/dial-cli 0.1.0 - 2026-12-28
 
 - First release. `dial-stress`: a `stress` from the command line, over a real socket on your machine.

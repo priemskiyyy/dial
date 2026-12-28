@@ -8,7 +8,7 @@
 - **The secret goes only to the company it belongs to.**
 - **No dependency.** Zod, Valibot, ArkType, Effect and everything else that speaks [Standard Schema](https://standardschema.dev) fits.
 
-Nothing has been published yet. [Getting started](docs/getting-started.md) has what to install, and how `src/prints` becomes the name of a file.
+[Getting started](docs/getting-started.md) has what to install, and how `src/prints` becomes the name of a file.
 
 ## Say whom you call
 

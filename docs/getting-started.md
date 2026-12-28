@@ -9,7 +9,7 @@ You need Node 22.18 or newer, or another server that has `fetch`, TypeScript 5.4
 
 ## Before you begin
 
-Nothing has been published yet. Once it is, this installs everything that the guide uses:
+This installs everything that the guide uses:
 
 ```sh
 npm install @priemskiyyy/dial zod ts-pattern
