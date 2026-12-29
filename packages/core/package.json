@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/dial",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Call another company's API, typed and safe: every answer is checked, tried again where that is safe, and has to be handled.",
   "type": "module",
   "license": "MIT",

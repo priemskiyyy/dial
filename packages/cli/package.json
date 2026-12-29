@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/dial-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The command dial-stress runs your code many times at once against a company on your own machine, which is broken, busy, slow, or cuts the line.",
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/dial": ">=0.1.0 <0.2"
+    "@priemskiyyy/dial": ">=0.1.1 <0.2"
   },
   "devDependencies": {
     "@priemskiyyy/dial": "workspace:*"
