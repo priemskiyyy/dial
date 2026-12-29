@@ -372,6 +372,9 @@ test("PUT and DELETE are tried again, PATCH and POST are not", async () => {
 });
 
 test("a wait that they asked for is kept, for 503 as for 429", async () => {
+  // The shortest wait there is, because only that one can be too short.
+  vi.spyOn(Math, "random").mockReturnValue(0);
+
   for (const status of [429, 503]) {
     const little = createCompany([
       json({}, status, { "retry-after": "3" }),
@@ -379,7 +382,7 @@ test("a wait that they asked for is kept, for 503 as for 429", async () => {
     ]);
 
     await little.api.a.get(ab);
-    expect(little.slept[0]).toBeGreaterThanOrEqual(3_000);
+    expect(little.slept).toEqual([3_000]);
 
     const long = createCompany([json({}, status, { "retry-after": "600" })]);
 
@@ -717,6 +720,9 @@ test("a fetch that knows nothing of signals holds nobody up", async () => {
 });
 
 test("too busy without a time is a second here, and a minute for a job", async () => {
+  // As short as a wait can be.
+  vi.spyOn(Math, "random").mockReturnValue(0);
+
   const { api, slept } = createCompany([json({}, 429), json({}, 429)], {
     tries: 2,
   });
@@ -726,8 +732,7 @@ test("too busy without a time is a second here, and a minute for a job", async (
     because: "too busy",
     again: { in: "1m" },
   });
-  expect(slept).toHaveLength(1);
-  expect(slept[0]).toBeGreaterThanOrEqual(1_000);
+  expect(slept).toEqual([1_000]);
 });
 
 test("an answer of nothing but a new line is empty", async () => {
