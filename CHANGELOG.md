@@ -4,7 +4,7 @@
 
 ## @priemskiyyy/dial 0.1.1 - 2026-12-30
 
-- Dial reads a duration with [Noon](https://github.com/priemskiyyy/noon). Noon is built into the package, so nothing more is installed. Every text means what it did, and the messages are the same. Only JavaScript that gives a list with a text in it, as in `["10s"]`, is refused now. It was read as the text.
+- Dial reads a duration with [Noon](https://github.com/priemskiyyy/noon). Noon is built into the package with its license, so nothing more is installed. Every text means what it did, and the messages are the same. Only JavaScript that gives a list with a text in it, as in `["10s"]`, is refused now. It was read as the text.
 
 ## @priemskiyyy/dial-effect 0.1.1 - 2026-12-30
 
