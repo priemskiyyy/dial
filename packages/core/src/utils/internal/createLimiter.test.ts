@@ -161,8 +161,10 @@ test("whoever gave up is forgotten, while the first one still waits", async () =
 
   await Promise.all(Array.from({ length: 10_000 }, comeAndLeave));
 
-  // When each of them left something behind, it was 18 MB.
-  expect((await measure()) - before).toBeLessThan(4_000_000);
+  // When each of them left something behind, it was 18 MB. What Node holds with a weak hand is only gone when the memory is cleaned once more, so the first look may see 5 MB that nobody holds.
+  await expect
+    .poll(async () => (await measure()) - before, { timeout: 3_000 })
+    .toBeLessThan(4_000_000);
 
   stop.abort(new Error("enough"));
   await expect(patient).rejects.toThrow("enough");
