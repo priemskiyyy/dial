@@ -31,7 +31,7 @@ Imports inside a package start with `src/`. Package roots list their exports one
 | `pnpm test:contracts`  | a mistake compiles, is refused for another reason, or gets another message than the one on record                           |
 | `pnpm test:any`        | a name, a written type or the answer of a function is `any`, also if nobody wrote it there                                  |
 | `pnpm test:coverage`   | a test fails, or a line or a branch has none                                                                                |
-| `pnpm test:mutation`   | no test fails twice with a bug of `scripts/mutants.mjs`, and is green without it                                            |
+| `pnpm test:mutation`   | no test fails twice with a bug of `scripts/mutants.mjs`, and is green without it. Use Node 22.18, as 24.24.0 hides one      |
 | `pnpm verify:snippets` | an example of a README, a page or the skill does not compile, or does not run                                               |
 | `pnpm test:package`    | a package cannot be built, packed, installed and used, shows an `any`, or grew too large                                    |
 | `pnpm test:runtimes`   | a promise is broken over a real socket, on Node, or on Bun, Deno or `workerd` where they are installed.                     |

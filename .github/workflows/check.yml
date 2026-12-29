@@ -29,10 +29,9 @@ jobs:
       matrix:
         include:
           - node: "22.18.0"
-            # No planted bug depends on the version, and they take most of the time.
-            options: "--without test:mutation"
-          - node: "24"
             options: ""
+          - node: "24"
+            options: "--without test:mutation"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
