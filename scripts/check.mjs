@@ -20,7 +20,7 @@ const STEPS = [
   ["test:mutation"],
 ];
 
-// `pnpm check --without test:mutation` is for the second Node of the CI, as no planted bug depends on the version.
+// `pnpm check --without test:mutation` is for the second Node of the CI. The older one plants the bugs, because Node 24.24.0 lets go of a listener that has a signal of its own, and hides "a listener stays when the memory is cleaned up meanwhile".
 const [option, left] = process.argv.slice(2);
 
 if (
