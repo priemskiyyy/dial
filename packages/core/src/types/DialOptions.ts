@@ -1,6 +1,6 @@
 import type { Authenticate } from "src/types/Authenticate";
 import type { CallTree } from "src/types/CallTree";
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 
 /**
  * Whom you call, and how.

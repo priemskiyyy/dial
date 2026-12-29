@@ -210,7 +210,7 @@ console.log(await Effect.runPromise(state));
 
 | Package                                       | What                                                              |
 | --------------------------------------------- | ----------------------------------------------------------------- |
-| [`@priemskiyyy/dial`](packages/core)          | `dial`, `call`, `pages`, `bearer`, 5.3 KB minified and compressed |
+| [`@priemskiyyy/dial`](packages/core)          | `dial`, `call`, `pages`, `bearer`, 5.4 KB minified and compressed |
 | `@priemskiyyy/dial/testing`                   | `fake`, `attack` and `stress`                                     |
 | [`@priemskiyyy/dial-effect`](packages/effect) | `effect`                                                          |
 | [`@priemskiyyy/dial-cli`](packages/cli)       | the command `dial-stress`                                         |

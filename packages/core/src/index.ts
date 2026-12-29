@@ -10,7 +10,7 @@ export type { CallTree } from "src/types/CallTree";
 export type { Described } from "src/types/Described";
 export type { Dial } from "src/types/Dial";
 export type { DialOptions } from "src/types/DialOptions";
-export type { Duration } from "src/types/Duration";
+export type { Duration } from "@priemskiyyy/noon";
 export type { ErrorNames } from "src/types/ErrorNames";
 export type { Hint } from "src/types/Hint";
 export type { Method } from "src/types/Method";
