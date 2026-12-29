@@ -26,7 +26,7 @@ const release = path.join(workspace, ".artifacts/release");
 const consumer = mkdtempSync(path.join(tmpdir(), "dial-consumer-"));
 
 // Somebody reads this number before they install anything. Raise it on purpose, not by accident.
-const LARGEST = 5_300;
+const LARGEST = 5_400;
 
 const run = (command, args, cwd = consumer) => {
   try {

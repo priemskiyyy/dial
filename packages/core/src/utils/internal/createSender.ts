@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Attempt } from "src/types/internal/Attempt";
 import type { PreparedCall } from "src/types/internal/PreparedCall";
 import type { PreparedTry } from "src/types/internal/PreparedTry";

@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import { parseDuration } from "src/utils/internal/parseDuration";
 import { expect, test } from "vitest";
 

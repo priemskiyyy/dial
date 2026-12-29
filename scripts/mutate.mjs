@@ -12,7 +12,7 @@ import { availableParallelism } from "node:os";
 import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
 import { mutants } from "./mutants.mjs";
-import { workspace } from "./packages.mjs";
+import { packages, workspace } from "./packages.mjs";
 
 // Plants one bug at a time and asks the tests whether they notice. Works on copies, so a run that is killed leaves no bug in the checkout.
 //
@@ -47,10 +47,15 @@ const createCopy = (name) => {
     recursive: true,
     filter: (source) => !/\/(?:node_modules|dist)$/.test(source),
   });
-  symlinkSync(
-    path.join(workspace, "node_modules"),
-    path.join(copy, "node_modules"),
-  );
+
+  // pnpm gives every package its own.
+  for (const place of [".", ...packages.map(({ directory }) => directory)]) {
+    const installed = path.join(workspace, place, "node_modules");
+
+    if (existsSync(installed)) {
+      symlinkSync(installed, path.join(copy, place, "node_modules"));
+    }
+  }
 
   return copy;
 };

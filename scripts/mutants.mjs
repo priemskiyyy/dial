@@ -435,10 +435,10 @@ const found = [
     after: "",
   },
   {
-    name: "a duration is a little less than it says",
+    name: "a duration of nothing is one",
     file: `${internal}/parseDuration.ts`,
-    before: "Math.round(",
-    after: "Math.max(",
+    before: "milliseconds > 0 && ",
+    after: "",
   },
   {
     name: "a fake says what no JSON can carry",

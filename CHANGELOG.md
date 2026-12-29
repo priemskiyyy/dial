@@ -2,6 +2,10 @@
 
 [RELEASING.md](RELEASING.md) has the steps.
 
+## @priemskiyyy/dial Unreleased
+
+- Dial reads a duration with [Noon](https://github.com/priemskiyyy/noon). Noon is built into the package, so nothing more is installed. Every text means what it did, and the messages are the same. Only JavaScript that gives a list with a text in it, as in `["10s"]`, is refused now. It was read as the text.
+
 ## @priemskiyyy/dial 0.1.0 - 2026-12-28
 
 - First release. `dial`, `call`, `pages` and `bearer`: typed calls to the API of another company, with every answer checked and named.

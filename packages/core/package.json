@@ -54,5 +54,8 @@
     "server",
     "standard-schema",
     "typescript"
-  ]
+  ],
+  "devDependencies": {
+    "@priemskiyyy/noon": "0.1.0"
+  }
 }

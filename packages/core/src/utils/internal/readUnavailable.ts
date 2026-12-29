@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Fields } from "src/types/internal/Fields";
 import type { Unavailable } from "src/types/Unavailable";
 import { REASONS } from "src/utils/constants/REASONS";
