@@ -104,7 +104,19 @@ try {
     const skill =
       manifest.name === "@priemskiyyy/dial" ? ["agent/SKILL.md"] : [];
 
-    for (const required of ["README.md", "LICENSE", ...skill, ...entries]) {
+    // Whoever ships a copy of Noon ships its license, too.
+    const bundled =
+      manifest.devDependencies?.["@priemskiyyy/noon"] === undefined
+        ? []
+        : ["dist/noon/LICENSE"];
+
+    for (const required of [
+      "README.md",
+      "LICENSE",
+      ...bundled,
+      ...skill,
+      ...entries,
+    ]) {
       assert(
         files.includes(path.normalize(required)),
         `${manifest.name} ships no ${required}`,
