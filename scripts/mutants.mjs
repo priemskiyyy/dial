@@ -734,6 +734,18 @@ const found = [
     after: "copy[name] = value",
   },
   {
+    name: "sent has what an object of another realm became later",
+    file: `${testing}/copyInput.ts`,
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+  },
+  {
+    name: "sent has what a date of another realm became later",
+    file: `${testing}/copyInput.ts`,
+    before: 'Object.prototype.toString.call(value) === "[object Date]"',
+    after: "value instanceof Date",
+  },
+  {
     name: "sent has what a date became later",
     file: `${testing}/copyInput.ts`,
     before: "return new Date(value);",

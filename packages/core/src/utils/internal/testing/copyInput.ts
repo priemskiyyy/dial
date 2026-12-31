@@ -8,8 +8,13 @@ const isPlain = (value: unknown): value is Fields => {
 
   const prototype: unknown = Object.getPrototypeOf(value);
 
-  return prototype === Object.prototype || prototype === null;
+  // Another realm, such as the one of `fetch` in a test with Jest, has an `Object.prototype` of its own.
+  return prototype === null || Object.getPrototypeOf(prototype) === null;
 };
+
+/** Also one of another realm, which is no `instanceof` our `Date`. */
+const isDate = (value: unknown): value is Date =>
+  Object.prototype.toString.call(value) === "[object Date]";
 
 /** Asks the copy, and the original when that is a `TypeError`, as only the original has what is private (`#id`). */
 const askEither = (
@@ -32,7 +37,7 @@ export const copyInput = (input: Fields) => {
   const copies = new Map<unknown, unknown>();
 
   const copyValue = (value: unknown): unknown => {
-    if (value instanceof Date) {
+    if (isDate(value)) {
       return new Date(value);
     }
 

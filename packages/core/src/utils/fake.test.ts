@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { call, dial, DialError, pages } from "src/index";
 import { fake } from "src/testing";
 import { collect } from "src/utils/collect.fixture";
@@ -140,6 +141,30 @@ test("a date is written down as it was, and what holds itself does as well", asy
 
   expected.self = [expected];
   expect(sent[0]?.input).toEqual(expected);
+});
+
+test("what comes from another realm is written down as it was, too", async () => {
+  const booking = dial({
+    url: "https://x.test",
+    calls: {
+      book: call("POST /a", {
+        input: z.object({ days: z.array(z.object({ at: z.unknown() })) }),
+        output: z.null(),
+      }),
+    },
+  });
+
+  const { api, sent } = fake(booking, { book: () => null });
+
+  const input: { days: { at: Date }[] } = { days: [] };
+
+  runInNewContext("input.days = [{ at: new Date(0) }]", { input });
+
+  await api.book(input);
+  input.days[0]?.at.setTime(1);
+  input.days.push({ at: new Date(2) });
+
+  expect(sent[0]?.input).toEqual({ days: [{ at: new Date(0) }] });
 });
 
 test("a fake sees the getters of an input that has a class", async () => {
