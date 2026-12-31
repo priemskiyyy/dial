@@ -194,5 +194,7 @@
   "a 2xx with a name is done again for the same key": "packages/core/src/utils/named.test.ts > a 2xx that has a name was done, and for one key only once",
   "a fake has only the headers that somebody describes": "packages/core/src/utils/fake.test.ts > a header of a fake that is undefined is left out",
   "attack does not look under the status for a sample": "packages/core/src/utils/named.test.ts > attack tells a name with data and without, where a call has both",
-  "an effect loses the headers of its answer": "packages/effect/src/utils/effect.test.ts > the value has the headers beside its data, where a call describes them"
+  "an effect loses the headers of its answer": "packages/effect/src/utils/effect.test.ts > the value has the headers beside its data, where a call describes them",
+  "sent has what an object of another realm became later": "packages/core/src/utils/fake.test.ts > what comes from another realm is written down as it was, too",
+  "sent has what a date of another realm became later": "packages/core/src/utils/fake.test.ts > what comes from another realm is written down as it was, too"
 }
