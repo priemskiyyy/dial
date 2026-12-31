@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/dial-effect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The calls of @priemskiyyy/dial as effects: the data is the value, and every other answer an error with a tag.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/dial": ">=0.1.1 <0.2",
+    "@priemskiyyy/dial": ">=0.1.2 <0.2",
     "effect": ">=4.1.4 <5"
   },
   "devDependencies": {

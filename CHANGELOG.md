@@ -2,6 +2,18 @@
 
 [RELEASING.md](RELEASING.md) has the steps.
 
+## @priemskiyyy/dial 0.1.2 - 2026-12-31
+
+- `sent` of a `fake` keeps an input of another JavaScript realm as it was sent. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. When the test or the app changed such an object or `Date` after the call, `sent` changed with it. Nothing else reads an input this way, so an app is not affected.
+
+## @priemskiyyy/dial-effect 0.1.2 - 2026-12-31
+
+- No change of its own. It has the version of the others, and asks for `@priemskiyyy/dial` 0.1.2 or later.
+
+## @priemskiyyy/dial-cli 0.1.2 - 2026-12-31
+
+- No change of its own. It has the version of the others, and asks for `@priemskiyyy/dial` 0.1.2 or later.
+
 ## @priemskiyyy/dial 0.1.1 - 2026-12-30
 
 - Dial reads a duration with [Noon](https://github.com/priemskiyyy/noon). Noon is built into the package with its license, so nothing more is installed. Every text means what it did, and the messages are the same. Only JavaScript that gives a list with a text in it, as in `["10s"]`, is refused now. It was read as the text.
